@@ -3,6 +3,10 @@
 Analysis of 2 years of transaction data (Dec 2009 – Dec 2011) for a UK-based online retailer, using SQL for analysis and Excel for stakeholder-ready reporting.
 
 ![dashboard-preview](dashboard_priview.png)
+![Discount_impact_Simulator](Discount_impact_Simulator.png)
+![Monthly_Revenue_trend](Monthly_Revenue_trend.png)
+![Revenue_by_Country](Revenue_by_Country.png)
+![Revenue_by_Segment](Revenue_by_Segment.png)
 
 ## Business Problem
 
