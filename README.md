@@ -1,62 +1,100 @@
-# SQL & Excel Customer Revenue Intelligence
+# SQL, Python & Excel Customer Revenue Intelligence
 
-Analysis of 2 years of transaction data (Dec 2009 – Dec 2011) for a UK-based online retailer, using SQL for analysis and Excel for stakeholder-ready reporting.
+Analysis of 2 years of transaction data (Dec 2009 - Dec 2011) for a UK-based online retailer, using SQL for analysis, Python for validation and EDA, and Excel for stakeholder-ready reporting.
 
-![dashboard-preview](dashboard_priview.png)
-![Discount_impact_Simulator](Discount_impact_Simulator.png)
-![Monthly_Revenue_trend](Monthly_Revenue_trend.png)
-![Revenue_by_Country](Revenue_by_Country.png)
-![Revenue_by_Segment](Revenue_by_Segment.png)
+![Dashboard preview](images/dashboard_preview.png)
 
 ## Business Problem
 
 The business wanted answers to three questions:
 - Who are our best customers?
-- Which countries aren't performing well?
-- Where is the business losing money?
+- Where is revenue concentrated, and which countries aren't performing well?
+- Where is the business losing orders?
+
+> This analysis covers **revenue, not profit**. The dataset has no cost or margin data.
 
 ## Dataset
 
-- **Size:** 1M+ transaction records
-- **Scope:** ~5,878 customers across 43 countries
-- **Value:** £20.48M in total sales
-- **Timeframe:** December 2009 – December 2011
+- **Source:** Online Retail II, UCI Machine Learning Repository
+- **Size:** 1,067,371 raw rows, 1,027,017 after cleaning
+- **Scope:** 5,878 customers across 43 countries
+- **Value:** £20.48M in total revenue from 40,077 orders (average order value £511)
+- **Timeframe:** December 2009 - December 2011
 
 ## Tools Used
 
-`SQL` `MySQL / PostgreSQL` `Excel` `Pivot Tables` `RFM Segmentation`
+`SQLite` `SQL (window functions, CTEs)` `Python (Pandas, Matplotlib, Seaborn)` `Excel (openpyxl)` `Pivot Tables` `RFM Segmentation`
+
+## Data Cleaning
+
+| Issue | Rows | Decision |
+|---|---|---|
+| Missing product description | 4,382 | Dropped |
+| Zero or negative price | 6,207 | Dropped |
+| Exact duplicate rows | 34,335 | Dropped |
+| Cancelled orders | 19,494 | Kept and flagged, not dropped |
+
+These issues overlap, so the drops do not add up to the 40,354-row reduction (1,067,371 to 1,027,017).
 
 ## Approach
 
-1. Loaded the transaction data into a relational database
-2. Wrote 12 SQL queries, progressing from simple aggregates (total sales, top countries) to advanced analysis (month-over-month growth, RFM segmentation — Recency, Frequency, Monetary value)
-3. Exported results into a 6-tab Excel workbook designed for non-technical stakeholders
+1. **Clean & load:** documented cleaning decisions, loaded into SQLite with indexes on customer, invoice, date, and country
+2. **SQL analysis:** 12 queries, progressing from simple aggregates (total sales, top countries) to window functions (LAG, RANK, NTILE) and CTE-based RFM segmentation (Recency, Frequency, Monetary value)
+3. **Python EDA:** validated the SQL findings independently in Pandas and generated all visualizations
+4. **Excel dashboard:** a 6-tab workbook with formula-driven KPIs, pivots, charts, and a discount what-if simulator for non-technical stakeholders
 
 ## Key Findings
 
-- **UK dependency risk:** the UK alone accounts for **85% of all sales (£17.4M)** — the business is heavily concentrated in one market
-- **Best customers drive most revenue:** a segment of **1,814 "best" customers (~31% of the customer base)** generates **64% of total revenue**
-- **Cancellation problem in 3 countries:** Japan, Channel Islands, and Italy have order cancellation rates **over 29%**, more than double the average — pointing to likely delivery or communication issues
+**Monthly revenue (Dec 2011 is a partial month)**
+
+![Monthly revenue trend](images/Monthly_Revenue_trend.png)
+
+**Revenue by customer segment**
+
+![Revenue by segment](images/Revenue_by_Segment.png)
+
+**Revenue by country**
+
+![Revenue by country](images/Revenue_by_Country.png)
+
+- **UK dependency risk:** the UK alone accounts for **85% of all revenue (£17.4M)**, so the business is heavily concentrated in one market.
+- **Best customers drive most revenue:** **1,814 "Champion" customers (~31% of the customer base)** generate **~64% of revenue** (£13.2M of £20.5M). That is concentrated, though less extreme than a textbook 80/20 split.
+- **Cancellation problem in 3 countries:** Japan, Channel Islands, and Italy cancel **29-41% of orders**, more than double the average. These are small markets, so treat the rates as indicative and read them alongside order volumes.
+
+**Discount impact simulator (Excel)**
+
+![Discount impact simulator](images/Discount_impact_Simulator.png)
 
 ## Recommendations
 
-- Build a loyalty/rewards program targeting the "best customer" segment, since losing them would have the largest revenue impact
-- Investigate the root cause of cancellations in Japan, Channel Islands, and Italy — estimated recoverable value: **£15,000–£20,000**
-- Time marketing campaigns for **Wednesday–Thursday, 10am–3pm**, the peak purchasing window
-- Explore expansion into **Netherlands and Germany**, where organic demand already exists, to reduce UK dependency
+- Build a loyalty program for the Champion segment (1,814 customers generating £13.2M)
+- Pilot an investigation of cancellations in Japan, Channel Islands, and Italy: estimated recoverable value is **£15,000-£20,000**, under 0.1% of revenue, so treat it as a pilot-sized win
+- Time marketing campaigns for **Wednesday-Thursday, 10am-3pm**, the peak purchasing window
+- Pilot expansion into **Netherlands and Germany**, where organic demand already exists, to reduce UK dependency
+
+## Limitations & Next Steps
+
+- **Revenue, not profit:** no cost or margin data, so findings describe revenue only.
+- **Customer coverage:** RFM results cover identified customers only (5,878).
+- **Small markets:** Japan, Channel Islands, and Italy have few orders; confirm cancellation rates with order counts.
+- **Next:** document the RFM scoring rules, add order counts to the cancellation analysis, and test the discount simulator on real pricing data.
 
 ## Repository Structure
 
 ```
-sql-excel-customer-revenue-intelligence/
-├── README.md  (data source/download link — raw data not committed)
-├── SQL_analysis_queries.sql
-├── Retail_Sales_Analytics.xlsx
-├── Retail_Analytics_report.docx
-├── Retail_Analytics_presentation.pptx
-└── dashboard_priview.png
+Customer_Revenue_Intelligence/
+├── README.md
+├── sql/
+│   └── SQL_analysis_queries.sql
+├── python/            (cleaning + EDA scripts)
+├── excel/
+│   └── Retail_Sales_Analytics.xlsx
+├── docs/
+│   ├── Retail_Analytics_report.docx
+│   └── Retail_Analytics_presentation.pptx
+└── images/
 ```
 
 ## Data
 
-Raw transaction data is not included in this repository due to size. See `data/README.md` for the source and download instructions.
+The raw data is not included because of its size. Download **Online Retail II** from the UCI Machine Learning Repository (it contains two sheets covering 2009-2010 and 2010-2011), combine them, and load the result into SQLite before running the queries in `sql/`.
