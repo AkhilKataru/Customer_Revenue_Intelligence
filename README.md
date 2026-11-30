@@ -2,7 +2,7 @@
 
 Analysis of 2 years of transaction data (Dec 2009 - Dec 2011) for a UK-based online retailer, using SQL for analysis, Python for validation and EDA, and Excel for stakeholder-ready reporting.
 
-![Dashboard preview](dashboard_preview.png)
+![Dashboard preview](dashboard_priview.png)
 
 ## Business Problem
 
