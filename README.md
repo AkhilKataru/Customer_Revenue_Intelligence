@@ -23,7 +23,7 @@ The business wanted answers to three questions:
 
 ## Tools Used
 
-`SQLite` `SQL (window functions, CTEs)` `Python (Pandas, Matplotlib, Seaborn)` `Excel (openpyxl)` `Pivot Tables` `RFM Segmentation`
+`SQLite` `SQL (window functions, CTEs)` `Excel (openpyxl)` `Pivot Tables` `RFM Segmentation`
 
 ## Data Cleaning
 
@@ -40,8 +40,7 @@ These issues overlap, so the drops do not add up to the 40,354-row reduction (1,
 
 1. **Clean & load:** documented cleaning decisions, loaded into SQLite with indexes on customer, invoice, date, and country
 2. **SQL analysis:** 12 queries, progressing from simple aggregates (total sales, top countries) to window functions (LAG, RANK, NTILE) and CTE-based RFM segmentation (Recency, Frequency, Monetary value)
-3. **Python EDA:** validated the SQL findings independently in Pandas and generated all visualizations
-4. **Excel dashboard:** a 6-tab workbook with formula-driven KPIs, pivots, charts, and a discount what-if simulator for non-technical stakeholders
+3. **Excel dashboard:** a 6-tab workbook with formula-driven KPIs, pivots, charts, and a discount what-if simulator for non-technical stakeholders
 
 ## Key Findings
 
