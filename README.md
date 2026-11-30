@@ -2,7 +2,7 @@
 
 Analysis of 2 years of transaction data (Dec 2009 - Dec 2011) for a UK-based online retailer, using SQL for analysis, Python for validation and EDA, and Excel for stakeholder-ready reporting.
 
-![Dashboard preview](images/dashboard_preview.png)
+![Dashboard preview](dashboard_preview.png)
 
 ## Business Problem
 
@@ -47,15 +47,15 @@ These issues overlap, so the drops do not add up to the 40,354-row reduction (1,
 
 **Monthly revenue (Dec 2011 is a partial month)**
 
-![Monthly revenue trend](images/Monthly_Revenue_trend.png)
+![Monthly revenue trend](Monthly_Revenue_trend.png)
 
 **Revenue by customer segment**
 
-![Revenue by segment](images/Revenue_by_Segment.png)
+![Revenue by segment](Revenue_by_Segment.png)
 
 **Revenue by country**
 
-![Revenue by country](images/Revenue_by_Country.png)
+![Revenue by country](Revenue_by_Country.png)
 
 - **UK dependency risk:** the UK alone accounts for **85% of all revenue (£17.4M)**, so the business is heavily concentrated in one market.
 - **Best customers drive most revenue:** **1,814 "Champion" customers (~31% of the customer base)** generate **~64% of revenue** (£13.2M of £20.5M). That is concentrated, though less extreme than a textbook 80/20 split.
@@ -63,14 +63,14 @@ These issues overlap, so the drops do not add up to the 40,354-row reduction (1,
 
 **Discount impact simulator (Excel)**
 
-![Discount impact simulator](images/Discount_impact_Simulator.png)
+![Discount impact simulator](Discount_impact_Simulator.png)
 
 ## Recommendations
 
 - Build a loyalty program for the Champion segment (1,814 customers generating £13.2M)
-- Pilot an investigation of cancellations in Japan, Channel Islands, and Italy: estimated recoverable value is **£15,000-£20,000**, under 0.1% of revenue, so treat it as a pilot-sized win
+- Pilot an investigation of cancellations in Japan, the Channel Islands, and Italy: estimated recoverable value is **£15,000-£20,000**, under 0.1% of revenue, so treat it as a pilot-sized win
 - Time marketing campaigns for **Wednesday-Thursday, 10am-3pm**, the peak purchasing window
-- Pilot expansion into **Netherlands and Germany**, where organic demand already exists, to reduce UK dependency
+- Pilot expansion into ** the Netherlands and Germany**, where organic demand already exists, to reduce UK dependency
 
 ## Limitations & Next Steps
 
@@ -84,15 +84,11 @@ These issues overlap, so the drops do not add up to the 40,354-row reduction (1,
 ```
 Customer_Revenue_Intelligence/
 ├── README.md
-├── sql/
-│   └── SQL_analysis_queries.sql
-├── python/            (cleaning + EDA scripts)
-├── excel/
-│   └── Retail_Sales_Analytics.xlsx
-├── docs/
-│   ├── Retail_Analytics_report.docx
-│   └── Retail_Analytics_presentation.pptx
-└── images/
+├── SQL_analysis_queries.sql
+├── Retail_Sales_Analytics.xlsx
+├── Retail_Analytics_report.docx
+│── Retail_Analytics_presentation.pptx
+└── images
 ```
 
 ## Data
