@@ -1,6 +1,6 @@
-# SQL, Python & Excel Customer Revenue Intelligence
+# SQL & Excel Customer Revenue Intelligence
 
-Analysis of 2 years of transaction data (Dec 2009 - Dec 2011) for a UK-based online retailer, using SQL for analysis, Python for validation and EDA, and Excel for stakeholder-ready reporting.
+Analysis of 2 years of transaction data (Dec 2009 - Dec 2011) for a UK-based online retailer, using SQL for analysis and Excel for stakeholder-ready reporting.
 
 ![Dashboard preview](dashboard_priview.png)
 
@@ -23,7 +23,7 @@ The business wanted answers to three questions:
 
 ## Tools Used
 
-`SQLite` `SQL (window functions, CTEs)` `Excel (openpyxl)` `Pivot Tables` `RFM Segmentation`
+`SQLite` `SQL (window functions, CTEs)` `Excel (Pivot Tables, charts)` `RFM Segmentation`
 
 ## Data Cleaning
 
